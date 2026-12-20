@@ -1,0 +1,1 @@
+Cart validation: unit=602, line=602, total=500

@@ -21,6 +21,17 @@ export class RandomDataUtil {
     return faker.phone.number();
   }
 
+  static generateOpenCartCustomer() {
+    const uniqueId = `${Date.now()}${faker.number.int({ min: 100, max: 999 })}`;
+    return {
+      firstName: faker.person.firstName(),
+      lastName: faker.person.lastName(),
+      email: `opencart${uniqueId}@example.com`,
+      telephone: faker.string.numeric(10),
+      password: faker.internet.password({ length: 12, memorable: false }),
+    };
+  }
+
   static getUsername(): string {
     return faker.internet.username();
   }

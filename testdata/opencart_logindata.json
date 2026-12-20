@@ -1,13 +1,13 @@
 [
   {
     "testName": "Valid login",
-    "email": "pavanol@xyz.com",
+    "email": "{{unique}}",
     "password": "test@123",
     "expected": "success"
   },
   {
     "testName": "Invalid login",
-    "email": "abcxyz@xyz.com",
+    "email": "{{unique}}",
     "password": "abcxyx",
     "expected": "failure"
   },
@@ -19,7 +19,7 @@
   },
   {
     "testName": "Invalid login",
-    "email": "abcxyz@xyz.com",
+    "email": "{{unique}}",
     "password": " ",
     "expected": "failure"
   },
