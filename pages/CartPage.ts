@@ -40,8 +40,8 @@ export class CartPage {
      */
     async hasPriceAndApplicableTotal(quantity: number, expectedPrice: number): Promise<boolean> {
         const row = this.cartTable.locator("tr").first();
-        const unitPriceText = await row.locator("td").nth(3).innerText();
-        const lineTotal = await row.locator("td").nth(4).innerText();
+        const unitPriceText = await row.locator("td").nth(4).innerText();
+        const lineTotal = await row.locator("td").nth(5).innerText();
         const unitPrice = this.extractPrice(unitPriceText);
         const lineTotalPrice = this.extractPrice(lineTotal);
         const totalsTable = this.page.locator("#content table").last();

@@ -22,7 +22,7 @@ export class AccountPage {
      * @returns Promise<boolean>
      */
     async isAccountDashboardVisible(): Promise<boolean> {
-        const heading = this.page.locator("#content h1", { hasText: "My Account" });
+        const heading = this.page.locator("#content").getByRole("heading", { name: "My Account", exact: true });
         await heading.waitFor({ state: "visible" });
         return await heading.isVisible();
     }

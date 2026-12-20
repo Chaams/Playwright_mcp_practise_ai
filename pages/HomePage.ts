@@ -21,7 +21,7 @@ export class HomePage {
         this.page = page;
 
         // Initialize locators with CSS selectors
-        this.myAccountMenu = page.getByRole("button", { name: "My Account", exact: true });
+        this.myAccountMenu = page.locator("a.dropdown-toggle[title='My Account']");
         this.registerLink = page.locator("a[href*='route=account/register']").first();
         this.loginLink = page.locator("a[href*='route=account/login']").first();
         this.logoutLink = page.locator("a[href*='route=account/logout']").first();
