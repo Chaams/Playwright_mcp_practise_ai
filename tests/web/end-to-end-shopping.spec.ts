@@ -7,7 +7,7 @@ import { test, expect } from "../../fixtures/pageFixtures";
 import { Helper } from "../../utils/helper";
 import { RandomDataUtil } from "../../utils/dataGenerator";
 
-test("End-to-end registration, re-login, search, and cart flow @master @sanity @regression @web", async ({ homePage }) => {
+test("End-to-end registration, re-login, search, and cart flow @master @sanity @regression @web @e2e", async ({ homePage }) => {
     const customer = RandomDataUtil.generateOpenCartCustomer();
     const { productName, productQuantity } = Helper.getProductDetails();
     const quantity = Number(productQuantity);
