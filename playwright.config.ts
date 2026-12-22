@@ -1,7 +1,15 @@
 import "dotenv/config";
 import { defineConfig, devices } from "@playwright/test";
 
+// API_MOCK=true runs the API tests against mocks/fakestore-server.js instead of the real API.
+const useApiMock = process.env.API_MOCK === "true";
+const apiMockUrl = `http://127.0.0.1:${process.env.API_MOCK_PORT || 3100}`;
+if (useApiMock) process.env.API_BASE_URL = apiMockUrl;
+
 export default defineConfig({
+  webServer: useApiMock
+    ? { command: "node mocks/fakestore-server.js", url: `${apiMockUrl}/products`, reuseExistingServer: false }
+    : undefined,
   timeout: 30 * 1000, //30000 ms(30 secs)
   testDir: "./tests",
   fullyParallel: true,
