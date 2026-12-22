@@ -23,13 +23,9 @@ node_modules/
 /custom-report/
 
 #  Tool / IDE config (local caches, not project files) 
-.claude/
+.claude/settings.local.json
 .commandcode/
 .playwright-cli/
 .playwright-mcp/
 .playwright/
 .vscode/
-
-#  Others
-/prompts/
-/docs/

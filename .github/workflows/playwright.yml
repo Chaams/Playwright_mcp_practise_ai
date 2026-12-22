@@ -40,7 +40,7 @@ on:
 jobs:
   test:
     timeout-minutes: 60
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: 📥 Checkout Repository
@@ -70,9 +70,11 @@ jobs:
           if [[ "$mode" == "headed" ]]; then
             mode_flag="--headed"
           fi
-          npx playwright test --grep "@$tag" "--project=$browser" $mode_flag --output=test-results
+          # xvfb-run provides a virtual display, needed for headed mode on Linux
+          xvfb-run --auto-servernum npx playwright test --grep "@$tag" "--project=$browser" $mode_flag --output=test-results
         env:
           CI: "1"
+          API_MOCK: "true" # fakestoreapi.com answers 403 to GitHub-hosted runners
           WEB_APP_URL: "https://awesomeqa.com/ui/"
 
       - name: 📊 Upload Playwright HTML Report

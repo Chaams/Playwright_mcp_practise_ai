@@ -4,8 +4,8 @@ import { Routes } from "../../api/endpoints/routes";
 
 test.describe("FakeStore Authentication API Tests", () => {
     const BASE_URL = process.env.API_BASE_URL || Routes.BASE_URL;
-    const USERNAME = process.env.USERNAME || "";
-    const PASSWORD = process.env.PASSWORD || "";
+    const USERNAME = process.env.API_USERNAME || "";
+    const PASSWORD = process.env.API_PASSWORD || "";
 
     test("POST - Successful login @master @sanity @api", async ({ request }) => {
         const response = await request.post(`${BASE_URL}${Routes.AUTH_LOGIN}`, {
